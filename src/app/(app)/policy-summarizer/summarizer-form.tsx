@@ -3,22 +3,30 @@
 import { summarizePolicyBrief } from '@/ai/flows/summarize-policy-briefs'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Textarea } from '@/components/ui/textarea'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { useToast } from '@/hooks/use-toast'
-import { Loader2, Sparkles } from 'lucide-react'
+import { FileUp, Loader2, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 export function SummarizerForm() {
-  const [documentText, setDocumentText] = useState('')
+  const [file, setFile] = useState<File | null>(null)
   const [summary, setSummary] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const { toast } = useToast()
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0]
+    if (selectedFile) {
+      setFile(selectedFile)
+    }
+  }
+
   const handleSummarize = async () => {
-    if (!documentText.trim()) {
+    if (!file) {
       toast({
-        title: 'Input Required',
-        description: 'Please paste some document text to summarize.',
+        title: 'File Required',
+        description: 'Please select a document to summarize.',
         variant: 'destructive',
       })
       return
@@ -28,8 +36,9 @@ export function SummarizerForm() {
     setSummary('')
 
     try {
+      const fileContent = await file.text()
       const result = await summarizePolicyBrief({
-        policyDocument: documentText,
+        policyDocument: fileContent,
       })
       setSummary(result.summary)
     } catch (error) {
@@ -48,13 +57,22 @@ export function SummarizerForm() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Textarea
-          placeholder="Paste your policy document here..."
-          className="min-h-[200px] text-base"
-          value={documentText}
-          onChange={(e) => setDocumentText(e.target.value)}
-          disabled={isLoading}
-        />
+        <Label htmlFor="policy-file">Policy Document</Label>
+        <div className="flex gap-4">
+          <Input
+            id="policy-file"
+            type="file"
+            onChange={handleFileChange}
+            disabled={isLoading}
+            className="cursor-pointer"
+            accept=".txt,.md"
+          />
+        </div>
+        {file && (
+          <p className="text-sm text-muted-foreground">
+            Selected file: {file.name}
+          </p>
+        )}
       </div>
       <Button onClick={handleSummarize} disabled={isLoading}>
         {isLoading ? (
