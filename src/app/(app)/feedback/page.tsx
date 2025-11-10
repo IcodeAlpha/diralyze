@@ -7,7 +7,6 @@ import {
 } from '@/components/ui/card'
 import { PageHeader } from '@/components/page-header'
 import { FeedbackForm } from './feedback-form'
-import { toast } from '@/components/ui/use-toast'
 
 export default function FeedbackPage() {
   async function submitFeedback(data: {
