@@ -12,14 +12,14 @@ export default function PolicySummarizerPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="AI Policy Summarizer"
-        description="Generates concise summaries of complex policy documents."
+        title="AI Document Analyzer"
+        description="Generates concise summaries of complex business documents."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Summarize a Document</CardTitle>
+          <CardTitle>Analyze a Document</CardTitle>
           <CardDescription>
-            Paste the full text of a policy document below to get an
+            Upload a business plan, market report, or legal agreement to get an
             AI-generated summary.
           </CardDescription>
         </CardHeader>

@@ -20,7 +20,7 @@ export function SuggestionForm() {
     if (!inquiry.trim()) {
       toast({
         title: 'Input Required',
-        description: 'Please enter an inquiry to get a suggestion.',
+        description: 'Please enter a client inquiry to draft a response.',
         variant: 'destructive',
       })
       return
@@ -52,10 +52,10 @@ export function SuggestionForm() {
     <div className="space-y-6">
       <div className="grid gap-4">
         <div className="space-y-2">
-          <Label htmlFor="inquiry">Citizen Inquiry</Label>
+          <Label htmlFor="inquiry">Client's Message or Question</Label>
           <Textarea
             id="inquiry"
-            placeholder="e.g., 'When will the recycling bins be collected this week?'"
+            placeholder="e.g., 'Can we get a discount for an annual subscription?'"
             className="min-h-[100px] text-base"
             value={inquiry}
             onChange={(e) => setInquiry(e.target.value)}
@@ -63,10 +63,10 @@ export function SuggestionForm() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="context">Additional Context (Optional)</Label>
+          <Label htmlFor="context">Drafting Context (Optional)</Label>
           <Textarea
             id="context"
-            placeholder="e.g., 'The citizen lives on Oak Street. This week is a holiday week.'"
+            placeholder="e.g., 'This is a high-value client. We can offer a 15% discount.'"
             className="min-h-[100px] text-base"
             value={context}
             onChange={(e) => setContext(e.target.value)}
@@ -80,7 +80,7 @@ export function SuggestionForm() {
         ) : (
           <Bot className="mr-2 h-4 w-4" />
         )}
-        Suggest Response
+        Draft Email
       </Button>
 
       {isLoading && (
@@ -88,11 +88,11 @@ export function SuggestionForm() {
           <div className="flex items-center space-x-2">
             <Loader2 className="h-5 w-5 animate-spin text-primary" />
             <h3 className="text-lg font-semibold tracking-tight">
-              Generating Suggestion...
+              AI is Drafting...
             </h3>
           </div>
           <p className="text-muted-foreground">
-            AI is crafting a response. This may take a moment.
+            The assistant is crafting a response. This may take a moment.
           </p>
         </div>
       )}
@@ -102,7 +102,7 @@ export function SuggestionForm() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="text-accent" />
-              Suggested Response
+              Suggested Email Draft
             </CardTitle>
           </CardHeader>
           <CardContent>

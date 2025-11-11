@@ -17,22 +17,22 @@ export default function FeedbackPage() {
   }) {
     'use server'
     // In a real application, you would save this data to a database.
-    console.log('Feedback submitted:', data)
+    console.log('Client communication logged:', data)
     // Here we will just return a success message.
-    return { success: true, message: 'Thank you for your feedback!' }
+    return { success: true, message: 'Thank you for logging your communication!' }
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Citizen Feedback Portal"
-        description="Submit your feedback on policies and public services."
+        title="Client Communication Portal"
+        description="Log interactions, notes, and feedback from clients."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Submit Feedback</CardTitle>
+          <CardTitle>Log a Communication</CardTitle>
           <CardDescription>
-            We value your input. Please fill out the form below.
+            Fill out the form below to log a new client interaction.
           </CardDescription>
         </CardHeader>
         <CardContent>

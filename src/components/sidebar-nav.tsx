@@ -25,22 +25,22 @@ const navItems = [
   {
     href: '/spending',
     icon: PieChart,
-    label: 'Spending',
+    label: 'Market Analysis',
   },
   {
     href: '/feedback',
     icon: MessageSquare,
-    label: 'Feedback',
+    label: 'Client Communication',
   },
   {
     href: '/policy-summarizer',
     icon: FileText,
-    label: 'Policy Summarizer',
+    label: 'Document Analyzer',
   },
   {
     href: '/response-suggestions',
     icon: Bot,
-    label: 'Response Suggestions',
+    label: 'Email Assistant',
   },
 ]
 

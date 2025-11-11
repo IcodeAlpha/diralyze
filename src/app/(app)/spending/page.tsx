@@ -12,14 +12,14 @@ export default function SpendingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Public Spending"
-        description="Interactive visualizations of public spending data."
+        title="Market Analysis"
+        description="Interactive visualizations of market trends and investments."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Budget Allocation by Department</CardTitle>
+          <CardTitle>Investment by Market Sector</CardTitle>
           <CardDescription>
-            The following chart shows the budget distribution for the current
+            The following chart shows investment distribution for the current
             fiscal year.
           </CardDescription>
         </CardHeader>

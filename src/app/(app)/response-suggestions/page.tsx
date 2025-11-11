@@ -12,14 +12,14 @@ export default function ResponseSuggestionPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="AI Response Suggestions"
-        description="Generate helpful responses to common citizen inquiries."
+        title="AI Email Assistant"
+        description="Generate professional and effective emails for client communication."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Get a Response Suggestion</CardTitle>
+          <CardTitle>Draft an Email</CardTitle>
           <CardDescription>
-            Enter a citizen's inquiry to get an AI-powered response suggestion.
+            Enter a client's inquiry to get an AI-powered draft email response.
           </CardDescription>
         </CardHeader>
         <CardContent>

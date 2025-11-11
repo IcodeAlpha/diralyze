@@ -21,10 +21,10 @@ import { suggestFeedbackSubject } from '@/ai/flows/suggest-feedback-subject'
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: 'Name must be at least 2 characters.',
+    message: 'Client name must be at least 2 characters.',
   }),
   email: z.string().email({
-    message: 'Please enter a valid email address.',
+    message: 'Please enter a valid client email address.',
   }),
   subject: z.string().min(5, {
     message: 'Subject must be at least 5 characters.',
@@ -108,9 +108,9 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Full Name</FormLabel>
+                <FormLabel>Client Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="John Doe" {...field} />
+                  <Input placeholder="Acme Corporation" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -121,9 +121,9 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email Address</FormLabel>
+                <FormLabel>Client Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="john.doe@example.com" {...field} />
+                  <Input placeholder="contact@acme.com" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -135,10 +135,10 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <FormLabel>Interaction Summary</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Type your message here."
+                  placeholder="Log notes from a call, meeting, or email..."
                   className="min-h-[150px]"
                   {...field}
                 />
@@ -156,7 +156,7 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
               <div className="flex items-center gap-2">
                 <FormControl>
                   <Input
-                    placeholder="Regarding policy..."
+                    placeholder="e.g., Q3 Business Review"
                     {...field}
                     className="flex-grow"
                   />
@@ -182,7 +182,7 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
 
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Submit Feedback
+          Log Interaction
         </Button>
       </form>
     </Form>

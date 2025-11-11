@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
       viewBox="0 0 200 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="CivisAI Logo"
+      aria-label="InsightAI Logo"
     >
       <g clipPath="url(#clip0_105_2)">
         <text
@@ -18,10 +18,10 @@ export function Logo({ className }: { className?: string }) {
           fontWeight="bold"
           fill="currentColor"
         >
-          Civis
+          Insight
         </text>
         <text
-          x="95"
+          x="120"
           y="30"
           fontFamily="'Inter', sans-serif"
           fontSize="30"
