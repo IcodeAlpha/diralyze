@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/hooks/use-toast'
-import { FileUp, Loader2, Sparkles } from 'lucide-react'
+import { Loader2, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 export function SummarizerForm() {
@@ -74,7 +74,7 @@ export function SummarizerForm() {
           </p>
         )}
       </div>
-      <Button onClick={handleSummarize} disabled={isLoading}>
+      <Button onClick={handleSummarize} disabled={isLoading || !file}>
         {isLoading ? (
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         ) : (

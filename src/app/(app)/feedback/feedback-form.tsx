@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -17,7 +16,8 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Sparkles } from 'lucide-react'
+import { suggestFeedbackSubject } from '@/ai/flows/suggest-feedback-subject'
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -45,6 +45,7 @@ interface FeedbackFormProps {
 export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
   const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = React.useState(false)
+  const [isSuggesting, setIsSuggesting] = React.useState(false)
 
   const form = useForm<FeedbackFormValues>({
     resolver: zodResolver(formSchema),
@@ -55,6 +56,8 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
       message: '',
     },
   })
+
+  const messageValue = form.watch('message')
 
   async function onSubmit(values: FeedbackFormValues) {
     setIsSubmitting(true)
@@ -74,6 +77,25 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
         description: 'Something went wrong. Please try again.',
         variant: 'destructive',
       })
+    }
+  }
+
+  const handleSuggestSubject = async () => {
+    setIsSuggesting(true)
+    try {
+      const result = await suggestFeedbackSubject({ message: messageValue })
+      if (result.subject) {
+        form.setValue('subject', result.subject, { shouldValidate: true })
+      }
+    } catch (error) {
+      console.error('Failed to suggest subject', error)
+      toast({
+        title: 'Error',
+        description: 'Could not generate a subject suggestion.',
+        variant: 'destructive',
+      })
+    } finally {
+      setIsSuggesting(false)
     }
   }
 
@@ -110,19 +132,6 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
         </div>
         <FormField
           control={form.control}
-          name="subject"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Subject</FormLabel>
-              <FormControl>
-                <Input placeholder="Regarding policy..." {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
           name="message"
           render={({ field }) => (
             <FormItem>
@@ -138,6 +147,39 @@ export function FeedbackForm({ submitFeedback }: FeedbackFormProps) {
             </FormItem>
           )}
         />
+        <FormField
+          control={form.control}
+          name="subject"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Subject</FormLabel>
+              <div className="flex items-center gap-2">
+                <FormControl>
+                  <Input
+                    placeholder="Regarding policy..."
+                    {...field}
+                    className="flex-grow"
+                  />
+                </FormControl>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleSuggestSubject}
+                  disabled={isSuggesting || !messageValue || messageValue.length < 10}
+                >
+                  {isSuggesting ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="mr-2 h-4 w-4" />
+                  )}
+                  Suggest
+                </Button>
+              </div>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Submit Feedback
