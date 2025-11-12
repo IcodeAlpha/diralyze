@@ -41,13 +41,13 @@
     "providers": []
   },
   "firestore": {
-    "/tenders/{tenderId}": {
+    "/tenders": {
       "schema": { "$ref": "#/entities/tender" },
-      "description": "Stores individual tender documents."
+      "description": "Stores all tender documents."
     },
-    "/entities/{entityId}": {
+    "/entities": {
       "schema": { "$ref": "#/entities/entity" },
-      "description": "Stores information about companies and organizations."
+      "description": "Stores all entity documents."
     }
   }
 }

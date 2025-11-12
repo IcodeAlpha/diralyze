@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
-import { tenders as mockTenders, type Tender } from '@/lib/mock-data'
+import { type Tender } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'
 import {
   BellRing,
@@ -40,6 +40,12 @@ import {
 } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  useCollection,
+  useFirestore,
+  useMemoFirebase,
+} from '@/firebase'
+import { collection, query, where, CollectionReference } from 'firebase/firestore'
 
 const paymentSpeedIcons = {
   Fast: <CheckCircle className="text-green-500" />,
@@ -62,10 +68,18 @@ export function TenderList() {
   const [businessDescription, setBusinessDescription] = useState('')
   const [isMatching, setIsMatching] = useState(false)
   const [matchedTenderIds, setMatchedTenderIds] = useState<string[]>([])
+  
+  const firestore = useFirestore()
 
-  const tenders: Tender[] = mockTenders
+  const tendersQuery = useMemoFirebase(() => {
+    if (!firestore) return null
+    return collection(firestore, 'tenders') as CollectionReference<Tender>
+  }, [firestore])
+
+  const { data: tenders, loading: tendersLoading } = useCollection<Tender>(tendersQuery)
 
   const filteredTenders = useMemo(() => {
+    if (!tenders) return []
     let tendersToFilter = tenders
     if (matchedTenderIds.length > 0) {
       tendersToFilter = tenders.filter((t) => matchedTenderIds.includes(t.id))
@@ -94,7 +108,7 @@ export function TenderList() {
   }
 
   const handleMatchTenders = () => {
-    if (!businessDescription) {
+    if (!businessDescription || !tenders) {
       setMatchedTenderIds([])
       return
     }
@@ -216,7 +230,14 @@ export function TenderList() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredTenders.map((tender) => (
+                {tendersLoading && (
+                  <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center">
+                      <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+                    </TableCell>
+                  </TableRow>
+                )}
+                {!tendersLoading && filteredTenders.map((tender) => (
                   <TableRow key={tender.id}>
                     <TableCell className="font-medium max-w-xs truncate">
                       <Link
@@ -288,7 +309,7 @@ export function TenderList() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {filteredTenders.length === 0 && (
+                {!tendersLoading && filteredTenders.length === 0 && (
                   <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
                       No tenders found matching your criteria.
