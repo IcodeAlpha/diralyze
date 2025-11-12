@@ -134,6 +134,7 @@ export default function EntityDetailPage({
                 <TableHead>Title</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Value</TableHead>
+                <TableHead className="w-[150px]">Payment Progress</TableHead>
                 <TableHead>Deadline</TableHead>
               </TableRow>
             </TableHeader>
@@ -156,6 +157,8 @@ export default function EntityDetailPage({
                           tender.status === 'Open',
                         'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800':
                           tender.status === 'Awarded',
+                        'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-300 dark:border-yellow-800':
+                          tender.status === 'In Progress',
                         'bg-gray-100 text-gray-800 border-gray-300 dark:bg-gray-900/40 dark:text-gray-300 dark:border-gray-800':
                           tender.status === 'Closed',
                       })}
@@ -165,6 +168,16 @@ export default function EntityDetailPage({
                   </TableCell>
                   <TableCell>
                     {tender.value ? kshFormatter.format(tender.value) : 'N/A'}
+                  </TableCell>
+                  <TableCell>
+                    {tender.paymentProgress !== undefined ? (
+                      <div className="flex items-center gap-2">
+                        <Progress value={tender.paymentProgress} className="h-2" />
+                        <span className="text-xs text-muted-foreground w-10 text-right">{tender.paymentProgress}%</span>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">N/A</span>
+                    )}
                   </TableCell>
                   <TableCell>{tender.deadline}</TableCell>
                 </TableRow>

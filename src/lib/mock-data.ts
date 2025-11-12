@@ -4,12 +4,13 @@ export type Tender = {
   entity: string
   entityId: string
   category: 'Goods' | 'Works' | 'Services'
-  status: 'Open' | 'Awarded' | 'Closed'
+  status: 'Open' | 'Awarded' | 'Closed' | 'In Progress'
   deadline: string
   source: 'Public' | 'Private' | 'NGO'
   paymentSpeed: 'Fast' | 'Average' | 'Slow'
   value?: number
   description: string
+  paymentProgress?: number // Percentage from 0 to 100
 }
 
 export type Entity = {
@@ -103,11 +104,12 @@ export const tenders: Tender[] = [
     entity: 'Ministry of ICT',
     entityId: 'min-ict',
     category: 'Goods',
-    status: 'Open',
+    status: 'In Progress',
     deadline: '2024-08-30',
     source: 'Public',
     paymentSpeed: 'Average',
     value: 150000000,
+    paymentProgress: 60,
     description:
       'The Ministry of Information, Communication and Technology invites sealed tenders for the supply and delivery of 20,000 laptop computers for the Digital Literacy Programme in public primary schools across the Republic of Kenya. The laptops must meet the specifications outlined in the tender document.',
   },
@@ -122,6 +124,7 @@ export const tenders: Tender[] = [
     source: 'Public',
     paymentSpeed: 'Slow',
     value: 17300000000,
+    paymentProgress: 100,
     description:
       'This tender is for the periodic maintenance, including resurfacing and drainage works, for the Nairobi Western Bypass (25km). The contract period is 24 months. Bidders must be registered with the National Construction Authority (NCA 1).',
   },
@@ -159,11 +162,12 @@ export const tenders: Tender[] = [
     entity: 'Kenya Power & Lighting Company',
     entityId: 'kplc',
     category: 'Works',
-    status: 'Open',
+    status: 'In Progress',
     deadline: '2024-09-05',
     source: 'Public',
     paymentSpeed: 'Slow',
     value: 350000000,
+    paymentProgress: 25,
     description:
       'Kenya Power invites bids for the design, supply, installation, and commissioning of 5,000 units of solar-powered street lights in various urban centers as specified in the tender document. This project is part of the government initiative to promote clean energy and enhance public safety.',
   },
@@ -173,11 +177,12 @@ export const tenders: Tender[] = [
     entity: 'KCB Group',
     entityId: 'kcb-group',
     category: 'Services',
-    status: 'Closed',
+    status: 'Awarded',
     deadline: '2024-07-30',
     source: 'Private',
     paymentSpeed: 'Fast',
     value: 120000000,
+    paymentProgress: 100,
     description:
       'KCB Group seeks a qualified cybersecurity firm to provide 24/7 monitoring, threat intelligence, and incident response services for our core banking system across East Africa. The contract duration is 3 years.',
   },
@@ -206,8 +211,9 @@ export const tenders: Tender[] = [
     source: 'Private',
     paymentSpeed: 'Fast',
     value: 250000000,
+    paymentProgress: 100,
     description:
-      'Annual contract for provision of IaaS and PaaS cloud services to support Safaricom\'s internal IT operations and M-PESA platform.',
+      "Annual contract for provision of IaaS and PaaS cloud services to support Safaricom's internal IT operations and M-PESA platform.",
   },
 ]
 
@@ -271,21 +277,18 @@ export const spendingData = Object.values(sectors)
 export const chartConfig = {
   budget: {
     label: 'Value (in millions KES)',
+    color: 'hsl(var(--chart-1))',
   },
   ICT: {
     label: 'ICT',
-    color: 'hsl(var(--chart-1))',
   },
   Infrastructure: {
     label: 'Infrastructure',
-    color: 'hsl(var(--chart-2))',
   },
   Healthcare: {
     label: 'Healthcare',
-    color: 'hsl(var(--chart-3))',
   },
   Consulting: {
     label: 'Consulting',
-    color: 'hsl(var(--chart-4))',
   },
 }

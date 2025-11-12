@@ -18,9 +18,25 @@ import {
 import { spendingData, chartConfig } from '@/lib/mock-data'
 
 export function SectorSpendingChart() {
+  const kshFormatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'KES',
+    notation: 'compact',
+    compactDisplay: 'short',
+  })
+
   return (
-    <ChartContainer config={chartConfig as ChartConfig} className="min-h-[200px] w-full">
-      <BarChart accessibilityLayer data={spendingData}>
+    <ChartContainer config={chartConfig as ChartConfig} className="h-[350px] w-full">
+      <BarChart
+        accessibilityLayer
+        data={spendingData}
+        margin={{
+          top: 20,
+          right: 20,
+          bottom: 20,
+          left: 20,
+        }}
+      >
         <CartesianGrid vertical={false} />
         <XAxis
           dataKey="name"
@@ -29,12 +45,16 @@ export function SectorSpendingChart() {
           axisLine={false}
         />
         <YAxis
-          tickFormatter={(value) => `KES ${value / 1000}B`}
+          tickFormatter={(value) => kshFormatter.format(value * 1000000).replace('KES', '')}
           tickLine={false}
           axisLine={false}
+          width={80}
         />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="budget" fill="var(--color-primary)" radius={4} />
+        <ChartTooltip
+          cursor={false}
+          content={<ChartTooltipContent formatter={(value) => kshFormatter.format(Number(value) * 1000000)} />}
+        />
+        <Bar dataKey="budget" fill="var(--color-primary)" radius={8} />
       </BarChart>
     </ChartContainer>
   )
