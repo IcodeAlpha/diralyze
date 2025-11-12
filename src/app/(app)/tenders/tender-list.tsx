@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import {
   Table,
@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
-import { tenders, type Tender } from '@/lib/mock-data'
+import { tenders as mockTenders, type Tender } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'
 import {
   BellRing,
@@ -61,20 +61,29 @@ export function TenderList() {
   const [source, setSource] = useState('all')
   const [businessDescription, setBusinessDescription] = useState('')
   const [isMatching, setIsMatching] = useState(false)
-  const [matchedTenders, setMatchedTenders] = useState<Tender[]>([])
+  const [matchedTenderIds, setMatchedTenderIds] = useState<string[]>([])
 
-  const filteredTenders = (
-    matchedTenders.length > 0 ? matchedTenders : tenders
-  ).filter((tender) => {
-    const matchesSearch =
-      searchTerm.trim() === '' ||
-      tender.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      tender.entity.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = category === 'all' || tender.category === category
-    const matchesStatus = status === 'all' || tender.status === status
-    const matchesSource = source === 'all' || tender.source === source
-    return matchesSearch && matchesCategory && matchesStatus && matchesSource
-  })
+  const tenders: Tender[] = mockTenders
+
+  const filteredTenders = useMemo(() => {
+    let tendersToFilter = tenders
+    if (matchedTenderIds.length > 0) {
+      tendersToFilter = tenders.filter((t) => matchedTenderIds.includes(t.id))
+    }
+
+    return tendersToFilter.filter((tender) => {
+      const matchesCategory =
+        category === 'all' || tender.category === category
+      const matchesStatus = status === 'all' || tender.status === status
+      const matchesSource = source === 'all' || tender.source === source
+      const matchesSearch =
+        searchTerm.trim() === '' ||
+        tender.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        tender.entity.toLowerCase().includes(searchTerm.toLowerCase())
+
+      return matchesCategory && matchesStatus && matchesSource && matchesSearch
+    })
+  }, [tenders, searchTerm, category, status, source, matchedTenderIds])
 
   const handleCreateAlert = () => {
     toast({
@@ -86,23 +95,26 @@ export function TenderList() {
 
   const handleMatchTenders = () => {
     if (!businessDescription) {
-      setMatchedTenders([])
+      setMatchedTenderIds([])
       return
     }
     setIsMatching(true)
     // Simulate AI matching
     setTimeout(() => {
+      // In a real app, this would be an API call to a Genkit flow
       const keywords = ['services', 'cybersecurity', 'cloud', 'consultancy']
-      const matched = tenders.filter(
-        (t) =>
-          t.status === 'Open' &&
-          keywords.some((k) => t.description.toLowerCase().includes(k))
-      )
-      setMatchedTenders(matched)
+      const matchedIds = tenders
+        .filter(
+          (t) =>
+            t.status === 'Open' &&
+            keywords.some((k) => t.description.toLowerCase().includes(k))
+        )
+        .map((t) => t.id)
+      setMatchedTenderIds(matchedIds)
       setIsMatching(false)
       toast({
         title: 'AI Match Complete',
-        description: `Found ${matched.length} high-potential tenders based on your business profile.`,
+        description: `Found ${matchedIds.length} high-potential tenders based on your business profile.`,
       })
     }, 1500)
   }
@@ -173,7 +185,7 @@ export function TenderList() {
               variant="outline"
               className="w-full"
               onClick={handleCreateAlert}
-              disabled={!searchTerm && category === 'all' && status === 'all'}
+              disabled={!searchTerm && category === 'all' && status === 'all' && source === 'all'}
             >
               <BellRing className="mr-2 h-4 w-4" />
               Create Alert

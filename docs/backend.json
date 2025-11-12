@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "tender": {
+      "title": "Tender",
+      "description": "Represents a tender or contract opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the tender." },
+        "title": { "type": "string", "description": "The title of the tender." },
+        "entity": { "type": "string", "description": "The name of the entity issuing the tender." },
+        "entityId": { "type": "string", "description": "The unique identifier of the entity." },
+        "category": { "type": "string", "enum": ["Goods", "Works", "Services"] },
+        "status": { "type": "string", "enum": ["Open", "Awarded", "Closed", "In Progress"] },
+        "deadline": { "type": "string", "description": "The submission deadline for the tender." },
+        "source": { "type": "string", "enum": ["Public", "Private", "NGO"] },
+        "paymentSpeed": { "type": "string", "enum": ["Fast", "Average", "Slow"] },
+        "value": { "type": "number", "description": "The estimated value of the tender." },
+        "description": { "type": "string", "description": "A detailed description of the tender." },
+        "paymentProgress": { "type": "number", "description": "The payment progress percentage." }
+      },
+      "required": ["id", "title", "entity", "entityId", "category", "status", "deadline", "source", "description"]
+    },
+    "entity": {
+      "title": "Entity",
+      "description": "Represents an organization (government, corporate, or NGO) that issues tenders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the entity." },
+        "name": { "type": "string", "description": "The name of the entity." },
+        "type": { "type": "string", "enum": ["Government", "Corporate", "NGO"] },
+        "sector": { "type": "string", "description": "The primary sector the entity operates in." },
+        "contractsValue": { "type": "number", "description": "Total value of all contracts awarded by the entity." },
+        "onTimePayments": { "type": "number", "description": "Number of contracts paid on time." },
+        "totalContracts": { "type": "number", "description": "Total number of contracts awarded." },
+        "avgPaymentDays": { "type": "number", "description": "Average number of days to settle payments." }
+      },
+      "required": ["id", "name", "type", "sector"]
+    }
+  },
+  "auth": {
+    "providers": []
+  },
+  "firestore": {
+    "/tenders/{tenderId}": {
+      "schema": { "$ref": "#/entities/tender" },
+      "description": "Stores individual tender documents."
+    },
+    "/entities/{entityId}": {
+      "schema": { "$ref": "#/entities/entity" },
+      "description": "Stores information about companies and organizations."
+    }
+  }
+}
