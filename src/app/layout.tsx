@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils'
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
-  title: 'CivisAI',
+  title: 'DiraLyze',
   description:
-    'An AI-powered intelligence platform for navigating Kenyan public tenders and policy.',
+    'An AI-powered intelligence platform for navigating Kenyan public and private sector tenders and policy.',
 }
 
 export default function RootLayout({

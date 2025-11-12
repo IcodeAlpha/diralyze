@@ -7,6 +7,7 @@ import {
   FileText,
   Gavel,
   Search,
+  CircleDollarSign,
 } from 'lucide-react'
 
 import {
@@ -25,6 +26,11 @@ const navItems = [
     href: '/tenders',
     icon: Search,
     label: 'Tender Discovery',
+  },
+  {
+    href: '/financials',
+    icon: CircleDollarSign,
+    label: 'Financial Analysis',
   },
   {
     href: '/policy-analyzer',
