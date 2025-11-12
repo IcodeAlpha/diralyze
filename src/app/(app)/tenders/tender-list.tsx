@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import {
   Table,
   TableBody,
@@ -26,8 +27,6 @@ import {
   Search,
   CheckCircle,
   Clock,
-  Building,
-  Globe,
   CircleHelp,
 } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
@@ -148,9 +147,21 @@ export function TenderList() {
               {filteredTenders.map((tender) => (
                 <TableRow key={tender.id}>
                   <TableCell className="font-medium max-w-xs truncate">
-                    {tender.title}
+                    <Link
+                      href={`/tenders/${tender.id}`}
+                      className="hover:underline"
+                    >
+                      {tender.title}
+                    </Link>
                   </TableCell>
-                  <TableCell>{tender.entity}</TableCell>
+                  <TableCell>
+                    <Link
+                      href={`/entities/${encodeURIComponent(tender.entity)}`}
+                      className="hover:underline"
+                    >
+                      {tender.entity}
+                    </Link>
+                  </TableCell>
                   <TableCell>
                     <Badge
                       variant={

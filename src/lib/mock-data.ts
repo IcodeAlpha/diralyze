@@ -2,83 +2,212 @@ export type Tender = {
   id: string
   title: string
   entity: string
+  entityId: string
   category: 'Goods' | 'Works' | 'Services'
   status: 'Open' | 'Awarded' | 'Closed'
   deadline: string
   source: 'Public' | 'Private' | 'NGO'
   paymentSpeed: 'Fast' | 'Average' | 'Slow'
+  value?: number
+  description: string
 }
+
+export type Entity = {
+  id: string
+  name: string
+  type: 'Government' | 'Corporate' | 'NGO'
+  sector: string
+  contractsValue: number
+  onTimePayments: number
+  totalContracts: number
+  avgPaymentDays: number
+}
+
+export const entities: Entity[] = [
+  {
+    id: 'min-ict',
+    name: 'Ministry of ICT',
+    type: 'Government',
+    sector: 'Technology',
+    contractsValue: 1200000000,
+    onTimePayments: 8,
+    totalContracts: 10,
+    avgPaymentDays: 45,
+  },
+  {
+    id: 'kura',
+    name: 'Kenya Urban Roads Authority',
+    type: 'Government',
+    sector: 'Infrastructure',
+    contractsValue: 25000000000,
+    onTimePayments: 3,
+    totalContracts: 7,
+    avgPaymentDays: 110,
+  },
+  {
+    id: 'office-pres',
+    name: 'Office of the President',
+    type: 'Government',
+    sector: 'Security & Governance',
+    contractsValue: 500000000,
+    onTimePayments: 9,
+    totalContracts: 12,
+    avgPaymentDays: 40,
+  },
+  {
+    id: 'safaricom',
+    name: 'Safaricom PLC',
+    type: 'Corporate',
+    sector: 'Telecommunications',
+    contractsValue: 5000000000,
+    onTimePayments: 20,
+    totalContracts: 20,
+    avgPaymentDays: 25,
+  },
+  {
+    id: 'kplc',
+    name: 'Kenya Power & Lighting Company',
+    type: 'Government',
+    sector: 'Energy',
+    contractsValue: 8000000000,
+    onTimePayments: 5,
+    totalContracts: 15,
+    avgPaymentDays: 95,
+  },
+  {
+    id: 'kcb-group',
+    name: 'KCB Group',
+    type: 'Corporate',
+    sector: 'Finance',
+    contractsValue: 300000000,
+    onTimePayments: 18,
+    totalContracts: 18,
+    avgPaymentDays: 30,
+  },
+  {
+    id: 'oxfam-kenya',
+    name: 'Oxfam Kenya',
+    type: 'NGO',
+    sector: 'Humanitarian',
+    contractsValue: 75000000,
+    onTimePayments: 14,
+    totalContracts: 16,
+    avgPaymentDays: 50,
+  },
+]
 
 export const tenders: Tender[] = [
   {
     id: 'KE-TCC-001',
     title: 'Supply and Delivery of Laptops for Digital Literacy Programme',
     entity: 'Ministry of ICT',
+    entityId: 'min-ict',
     category: 'Goods',
     status: 'Open',
     deadline: '2024-08-30',
     source: 'Public',
     paymentSpeed: 'Average',
+    value: 150000000,
+    description:
+      'The Ministry of Information, Communication and Technology invites sealed tenders for the supply and delivery of 20,000 laptop computers for the Digital Literacy Programme in public primary schools across the Republic of Kenya. The laptops must meet the specifications outlined in the tender document.',
   },
   {
     id: 'KURA-RD-056',
     title: 'Periodic Maintenance of Nairobi Western Bypass',
     entity: 'Kenya Urban Roads Authority',
+    entityId: 'kura',
     category: 'Works',
     status: 'Awarded',
     deadline: '2024-06-15',
     source: 'Public',
     paymentSpeed: 'Slow',
+    value: 17300000000,
+    description:
+      'This tender is for the periodic maintenance, including resurfacing and drainage works, for the Nairobi Western Bypass (25km). The contract period is 24 months. Bidders must be registered with the National Construction Authority (NCA 1).',
   },
   {
     id: 'GOK-CS-2024',
     title: 'Consultancy for National Cybersecurity Strategy',
     entity: 'Office of the President',
+    entityId: 'office-pres',
     category: 'Services',
     status: 'Open',
     deadline: '2024-09-15',
     source: 'Public',
     paymentSpeed: 'Average',
+    value: 85000000,
+    description:
+      'Request for Proposals (RFP) for consultancy services to develop a comprehensive 5-year National Cybersecurity Strategy for Kenya. The consultant will work with various government agencies to assess the current landscape and create a strategic roadmap.',
   },
   {
     id: 'SAF-NET-01',
     title: 'Fiber Optic Network Expansion in Tier 2 Towns',
     entity: 'Safaricom PLC',
+    entityId: 'safaricom',
     category: 'Works',
     status: 'Open',
     deadline: '2024-09-20',
     source: 'Private',
     paymentSpeed: 'Fast',
+    value: 800000000,
+    description:
+      'Safaricom PLC is seeking qualified contractors for the trenching, laying, and commissioning of 500km of fiber optic cable in Nakuru, Eldoret, and Kisumu. This project aims to enhance our 4G and 5G network capacity in these key economic hubs.',
   },
   {
     id: 'KPLC-TR-009',
     title: 'Installation of Solar Powered Street Lighting in Urban Centers',
     entity: 'Kenya Power & Lighting Company',
+    entityId: 'kplc',
     category: 'Works',
     status: 'Open',
     deadline: '2024-09-05',
     source: 'Public',
     paymentSpeed: 'Slow',
+    value: 350000000,
+    description:
+      'Kenya Power invites bids for the design, supply, installation, and commissioning of 5,000 units of solar-powered street lights in various urban centers as specified in the tender document. This project is part of the government initiative to promote clean energy and enhance public safety.',
   },
   {
     id: 'KCB-SEC-003',
     title: 'Provision of Cyber Security Services for Core Banking System',
     entity: 'KCB Group',
+    entityId: 'kcb-group',
     category: 'Services',
     status: 'Closed',
     deadline: '2024-07-30',
     source: 'Private',
     paymentSpeed: 'Fast',
+    value: 120000000,
+    description:
+      'KCB Group seeks a qualified cybersecurity firm to provide 24/7 monitoring, threat intelligence, and incident response services for our core banking system across East Africa. The contract duration is 3 years.',
   },
   {
     id: 'OXF-EDU-45',
     title: 'Supply of Textbooks to Refugee Camps in Dadaab',
     entity: 'Oxfam Kenya',
+    entityId: 'oxfam-kenya',
     category: 'Goods',
     status: 'Open',
     deadline: '2024-08-28',
     source: 'NGO',
     paymentSpeed: 'Average',
+    value: 25000000,
+    description:
+      'Oxfam Kenya invites suppliers to bid for the supply and delivery of primary and secondary school textbooks to schools in the Dadaab refugee complex. The curriculum is the official Kenyan curriculum (CBC).',
+  },
+  {
+    id: 'safaricom-cloud-services',
+    title: 'Provision of Cloud Computing Services',
+    entity: 'Safaricom PLC',
+    entityId: 'safaricom',
+    category: 'Services',
+    status: 'Awarded',
+    deadline: '2024-05-10',
+    source: 'Private',
+    paymentSpeed: 'Fast',
+    value: 250000000,
+    description:
+      'Annual contract for provision of IaaS and PaaS cloud services to support Safaricom\'s internal IT operations and M-PESA platform.',
   },
 ]
 
