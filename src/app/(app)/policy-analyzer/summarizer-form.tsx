@@ -62,7 +62,7 @@ export function SummarizerForm() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label htmlFor="policy-file">Policy Document</Label>
+        <Label htmlFor="policy-file">Upload Document</Label>
         <div className="flex gap-4">
           <Input
             id="policy-file"
@@ -85,7 +85,7 @@ export function SummarizerForm() {
         ) : (
           <Gavel className="mr-2 h-4 w-4" />
         )}
-        Analyze Document
+        Generate Analysis
       </Button>
 
       {isLoading && (
@@ -97,7 +97,7 @@ export function SummarizerForm() {
             </h3>
           </div>
           <p className="text-muted-foreground">
-            AI is analyzing the document. This may take a moment.
+            AI is processing the document. This may take a moment.
           </p>
         </div>
       )}
@@ -112,7 +112,7 @@ export function SummarizerForm() {
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
-              <h4 className="font-semibold text-lg mb-2">Summary</h4>
+              <h4 className="font-semibold text-lg mb-2">Executive Summary</h4>
               <p className="whitespace-pre-wrap text-foreground/90">
                 {analysis.summary}
               </p>
@@ -122,7 +122,7 @@ export function SummarizerForm() {
               <div>
                 <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
                   <Calendar className="h-5 w-5 text-primary" />
-                  Key Dates
+                  Key Dates & Deadlines
                 </h4>
                 <ul className="list-disc pl-5 space-y-1 text-foreground/90">
                   {analysis.keyDates.map((date, i) => (
@@ -146,7 +146,7 @@ export function SummarizerForm() {
             <div>
               <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-destructive" />
-                Potential Risks
+                Potential Risks & Penalties
               </h4>
               <ul className="list-disc pl-5 space-y-1 text-foreground/90">
                 {analysis.potentialRisks.map((risk, i) => (

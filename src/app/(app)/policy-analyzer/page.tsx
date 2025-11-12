@@ -13,15 +13,13 @@ export default function PolicyAnalyzerPage() {
     <div className="space-y-6">
       <PageHeader
         title="Policy & Legal Document Analyzer"
-        description="Upload and analyze complex government policy, legal notices, or legislative documents."
+        description="Extract critical insights from complex government policy, legal notices, and legislation."
       />
       <Card>
         <CardHeader>
           <CardTitle>Analyze a Document</CardTitle>
           <CardDescription>
-            Get an AI-powered breakdown of any policy or legal text. The
-            analysis will extract a concise summary, key dates, compliance
-            requirements, and potential risks.
+            Upload a document to receive an AI-powered breakdown. The analysis will extract a concise summary, key dates, compliance requirements, and potential risks.
           </CardDescription>
         </CardHeader>
         <CardContent>

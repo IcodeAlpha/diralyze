@@ -24,12 +24,12 @@ const navItems = [
   {
     href: '/tenders',
     icon: Search,
-    label: 'Tender Search',
+    label: 'Tender Discovery',
   },
   {
     href: '/policy-analyzer',
     icon: Gavel,
-    label: 'Policy Analyzer',
+    label: 'Document Analyzer',
   },
 ]
 

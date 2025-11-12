@@ -26,7 +26,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Intelligence Dashboard"
-        description="Your overview of relevant tenders and policy shifts in Kenya."
+        description="Your command center for tracking public and private sector opportunities."
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
@@ -63,7 +63,7 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Recent Tender Awards</CardTitle>
             <CardDescription>
-              Analysis of recently awarded government contracts.
+              Analysis of recently awarded government and corporate contracts.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -95,7 +95,7 @@ export default function DashboardPage() {
         <CardHeader>
           <CardTitle>Sector Spending Analysis</CardTitle>
           <CardDescription>
-            Visualizing aggregate tender award values across key sectors.
+            Visualizing aggregate contract values across key market sectors.
           </CardDescription>
         </CardHeader>
         <CardContent>
