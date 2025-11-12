@@ -10,7 +10,7 @@ export type Tender = {
 export const tenders: Tender[] = [
   {
     id: 'KE-TCC-001',
-    title: 'Supply and Delivery of Laptops',
+    title: 'Supply and Delivery of Laptops for Digital Literacy Programme',
     entity: 'Ministry of ICT',
     category: 'Goods',
     status: 'Open',
@@ -18,7 +18,7 @@ export const tenders: Tender[] = [
   },
   {
     id: 'KURA-RD-056',
-    title: 'Construction of Nairobi Western Bypass',
+    title: 'Periodic Maintenance of Nairobi Western Bypass',
     entity: 'Kenya Urban Roads Authority',
     category: 'Works',
     status: 'Awarded',
@@ -26,7 +26,7 @@ export const tenders: Tender[] = [
   },
   {
     id: 'GOK-CS-2024',
-    title: 'Consultancy for National Cybersecurity Strategy',
+    title: 'Consultancy Services for Development of National Cybersecurity Strategy',
     entity: 'Office of the President',
     category: 'Services',
     status: 'Open',
@@ -34,7 +34,7 @@ export const tenders: Tender[] = [
   },
   {
     id: 'MOH-MED-102',
-    title: 'Supply of Antiretroviral Drugs',
+    title: 'Supply of Antiretroviral Drugs for National AIDS Control Programme',
     entity: 'Ministry of Health',
     category: 'Goods',
     status: 'Closed',
@@ -42,65 +42,97 @@ export const tenders: Tender[] = [
   },
   {
     id: 'KPLC-TR-009',
-    title: 'Installation of Urban Street Lighting',
+    title: 'Installation of Solar Powered Street Lighting in Urban Centers',
     entity: 'Kenya Power & Lighting Company',
     category: 'Works',
     status: 'Open',
     deadline: '2024-09-05',
   },
+  {
+    id: 'NCA-REG-011',
+    title: 'Provision of Security Services for NCA Headquarters',
+    entity: 'National Construction Authority',
+    category: 'Services',
+    status: 'Open',
+    deadline: '2024-08-25',
+  },
 ]
 
-export const tenderAwards = [
+export type TenderAward = {
+  tenderId: string
+  awardedTo: string
+  awardDate: string
+  value: string
+  sector: 'ICT' | 'Infrastructure' | 'Healthcare' | 'Consulting'
+  valueKsh: number
+}
+
+export const tenderAwards: TenderAward[] = [
   {
     tenderId: 'KURA-RD-056',
     awardedTo: 'China Road and Bridge Corporation',
     awardDate: '2024-07-01',
     value: 'KES 17.3B',
+    sector: 'Infrastructure',
+    valueKsh: 17300,
   },
   {
     tenderId: 'MOH-MED-101',
     awardedTo: 'Kenya Medical Supplies Authority (KEMSA)',
     awardDate: '2024-07-25',
     value: 'KES 1.2B',
+    sector: 'Healthcare',
+    valueKsh: 1200,
   },
   {
     tenderId: 'ICTA-SFW-003',
     awardedTo: 'Safaricom PLC',
     awardDate: '2024-07-18',
     value: 'KES 450M',
+    sector: 'ICT',
+    valueKsh: 450,
+  },
+  {
+    tenderId: 'TREA-FIN-004',
+    awardedTo: 'Deloitte & Touche',
+    awardDate: '2024-07-15',
+    value: 'KES 85M',
+    sector: 'Consulting',
+    valueKsh: 85,
   },
 ]
 
-export const spendingData = [
-  { name: 'FinTech', budget: 4000, fill: 'var(--color-chart-1)' },
-  { name: 'HealthTech', budget: 3000, fill: 'var(--color-chart-2)' },
-  { name: 'EdTech', budget: 2800, fill: 'var(--color-chart-3)' },
-  { name: 'MarTech', budget: 2000, fill: 'var(--color-chart-4)' },
-  { name: 'Other', budget: 1890, fill: 'var(--color-chart-5)' },
-]
+const sectors = tenderAwards.reduce(
+  (acc, award) => {
+    if (!acc[award.sector]) {
+      acc[award.sector] = { name: award.sector, budget: 0 }
+    }
+    acc[award.sector].budget += award.valueKsh
+    return acc
+  },
+  {} as Record<string, { name: string; budget: number }>
+)
+
+export const spendingData = Object.values(sectors)
 
 export const chartConfig = {
   budget: {
-    label: 'Investment (in millions)',
+    label: 'Value (in millions KES)',
   },
-  FinTech: {
-    label: 'FinTech',
+  ICT: {
+    label: 'ICT',
     color: 'hsl(var(--chart-1))',
   },
-  HealthTech: {
-    label: 'HealthTech',
+  Infrastructure: {
+    label: 'Infrastructure',
     color: 'hsl(var(--chart-2))',
   },
-  EdTech: {
-    label: 'EdTech',
+  Healthcare: {
+    label: 'Healthcare',
     color: 'hsl(var(--chart-3))',
   },
-  MarTech: {
-    label: 'MarTech',
+  Consulting: {
+    label: 'Consulting',
     color: 'hsl(var(--chart-4))',
-  },
-  Other: {
-    label: 'Other',
-    color: 'hsl(var(--chart-5))',
   },
 }

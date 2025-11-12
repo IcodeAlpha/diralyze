@@ -13,13 +13,11 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { Badge } from '@/components/ui/badge'
-import { PageHeader } from '@/components/page-header'
-import { tenders, tenderAwards } from '@/lib/mock-data'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { PageHeader } from '@/components/page-header'
+import { tenders, tenderAwards } from '@/lib/mock-data'
+import { SectorSpendingChart } from './sector-spending-chart'
 
 export default function DashboardPage() {
   const openTenders = tenders.filter((t) => t.status === 'Open').slice(0, 5)
@@ -30,7 +28,7 @@ export default function DashboardPage() {
         title="Intelligence Dashboard"
         description="Your overview of relevant tenders and policy shifts in Kenya."
       />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle>New Tender Opportunities</CardTitle>
@@ -50,7 +48,7 @@ export default function DashboardPage() {
               <TableBody>
                 {openTenders.map((tender) => (
                   <TableRow key={tender.id}>
-                    <TableCell className="font-medium max-w-xs truncate">
+                    <TableCell className="max-w-xs truncate font-medium">
                       {tender.title}
                     </TableCell>
                     <TableCell>{tender.entity}</TableCell>
@@ -70,7 +68,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {tenderAwards.map((award) => (
+              {tenderAwards.slice(0, 3).map((award) => (
                 <div
                   key={award.tenderId}
                   className="flex items-center justify-between"
@@ -93,6 +91,17 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Sector Spending Analysis</CardTitle>
+          <CardDescription>
+            Visualizing aggregate tender award values across key sectors.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <SectorSpendingChart />
+        </CardContent>
+      </Card>
     </div>
   )
 }
