@@ -5,6 +5,8 @@ export type Tender = {
   category: 'Goods' | 'Works' | 'Services'
   status: 'Open' | 'Awarded' | 'Closed'
   deadline: string
+  source: 'Public' | 'Private' | 'NGO'
+  paymentSpeed: 'Fast' | 'Average' | 'Slow'
 }
 
 export const tenders: Tender[] = [
@@ -15,6 +17,8 @@ export const tenders: Tender[] = [
     category: 'Goods',
     status: 'Open',
     deadline: '2024-08-30',
+    source: 'Public',
+    paymentSpeed: 'Average',
   },
   {
     id: 'KURA-RD-056',
@@ -23,22 +27,28 @@ export const tenders: Tender[] = [
     category: 'Works',
     status: 'Awarded',
     deadline: '2024-06-15',
+    source: 'Public',
+    paymentSpeed: 'Slow',
   },
   {
     id: 'GOK-CS-2024',
-    title: 'Consultancy Services for Development of National Cybersecurity Strategy',
+    title: 'Consultancy for National Cybersecurity Strategy',
     entity: 'Office of the President',
     category: 'Services',
     status: 'Open',
     deadline: '2024-09-15',
+    source: 'Public',
+    paymentSpeed: 'Average',
   },
   {
-    id: 'MOH-MED-102',
-    title: 'Supply of Antiretroviral Drugs for National AIDS Control Programme',
-    entity: 'Ministry of Health',
-    category: 'Goods',
-    status: 'Closed',
-    deadline: '2024-07-20',
+    id: 'SAF-NET-01',
+    title: 'Fiber Optic Network Expansion in Tier 2 Towns',
+    entity: 'Safaricom PLC',
+    category: 'Works',
+    status: 'Open',
+    deadline: '2024-09-20',
+    source: 'Private',
+    paymentSpeed: 'Fast',
   },
   {
     id: 'KPLC-TR-009',
@@ -47,14 +57,28 @@ export const tenders: Tender[] = [
     category: 'Works',
     status: 'Open',
     deadline: '2024-09-05',
+    source: 'Public',
+    paymentSpeed: 'Slow',
   },
   {
-    id: 'NCA-REG-011',
-    title: 'Provision of Security Services for NCA Headquarters',
-    entity: 'National Construction Authority',
+    id: 'KCB-SEC-003',
+    title: 'Provision of Cyber Security Services for Core Banking System',
+    entity: 'KCB Group',
     category: 'Services',
+    status: 'Closed',
+    deadline: '2024-07-30',
+    source: 'Private',
+    paymentSpeed: 'Fast',
+  },
+  {
+    id: 'OXF-EDU-45',
+    title: 'Supply of Textbooks to Refugee Camps in Dadaab',
+    entity: 'Oxfam Kenya',
+    category: 'Goods',
     status: 'Open',
-    deadline: '2024-08-25',
+    deadline: '2024-08-28',
+    source: 'NGO',
+    paymentSpeed: 'Average',
   },
 ]
 

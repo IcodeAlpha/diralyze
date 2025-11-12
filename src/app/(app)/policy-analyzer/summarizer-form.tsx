@@ -1,17 +1,22 @@
 'use client'
 
-import { summarizePolicyBrief } from '@/ai/flows/summarize-policy-briefs'
+import {
+  summarizePolicyBrief,
+  type SummarizePolicyBriefOutput,
+} from '@/ai/flows/summarize-policy-briefs'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/hooks/use-toast'
-import { Gavel, Loader2 } from 'lucide-react'
+import { Gavel, Loader2, Calendar, AlertTriangle, CheckSquare } from 'lucide-react'
 import { useState } from 'react'
 
 export function SummarizerForm() {
   const [file, setFile] = useState<File | null>(null)
-  const [summary, setSummary] = useState('')
+  const [analysis, setAnalysis] = useState<SummarizePolicyBriefOutput | null>(
+    null
+  )
   const [isLoading, setIsLoading] = useState(false)
   const { toast } = useToast()
 
@@ -33,20 +38,20 @@ export function SummarizerForm() {
     }
 
     setIsLoading(true)
-    setSummary('')
+    setAnalysis(null)
 
     try {
       const fileContent = await file.text()
       const result = await summarizePolicyBrief({
         policyDocument: fileContent,
       })
-      setSummary(result.summary)
+      setAnalysis(result)
     } catch (error) {
       console.error('Summarization error:', error)
       toast({
         title: 'Error',
         description:
-          'Failed to generate summary. Please check the console for details.',
+          'Failed to generate analysis. Please check the console for details.',
         variant: 'destructive',
       })
     } finally {
@@ -97,7 +102,7 @@ export function SummarizerForm() {
         </div>
       )}
 
-      {summary && (
+      {analysis && (
         <Card className="bg-secondary/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -105,10 +110,50 @@ export function SummarizerForm() {
               AI-Generated Analysis
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="whitespace-pre-wrap text-foreground/90">
-              {summary}
-            </p>
+          <CardContent className="space-y-6">
+            <div>
+              <h4 className="font-semibold text-lg mb-2">Summary</h4>
+              <p className="whitespace-pre-wrap text-foreground/90">
+                {analysis.summary}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-primary" />
+                  Key Dates
+                </h4>
+                <ul className="list-disc pl-5 space-y-1 text-foreground/90">
+                  {analysis.keyDates.map((date, i) => (
+                    <li key={i}>{date}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
+                  <CheckSquare className="h-5 w-5 text-primary" />
+                  Compliance Requirements
+                </h4>
+                <ul className="list-disc pl-5 space-y-1 text-foreground/90">
+                  {analysis.complianceRequirements.map((req, i) => (
+                    <li key={i}>{req}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-destructive" />
+                Potential Risks
+              </h4>
+              <ul className="list-disc pl-5 space-y-1 text-foreground/90">
+                {analysis.potentialRisks.map((risk, i) => (
+                  <li key={i}>{risk}</li>
+                ))}
+              </ul>
+            </div>
           </CardContent>
         </Card>
       )}
