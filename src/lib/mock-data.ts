@@ -1,60 +1,73 @@
-export type ServiceRequest = {
+export type Tender = {
   id: string
-  category: string
-  submitted: string
-  status: 'Resolved' | 'In Progress' | 'New' | 'On Hold'
-  description: string
+  title: string
+  entity: string
+  category: 'Goods' | 'Works' | 'Services'
+  status: 'Open' | 'Awarded' | 'Closed'
+  deadline: string
 }
 
-export const serviceRequests: ServiceRequest[] = [
+export const tenders: Tender[] = [
   {
-    id: 'TKT-001',
-    category: 'Billing Inquiry',
-    submitted: '2024-07-15',
-    status: 'Resolved',
-    description: 'Question about the latest invoice charges.',
+    id: 'KE-TCC-001',
+    title: 'Supply and Delivery of Laptops',
+    entity: 'Ministry of ICT',
+    category: 'Goods',
+    status: 'Open',
+    deadline: '2024-08-30',
   },
   {
-    id: 'TKT-002',
-    category: 'Technical Support',
-    submitted: '2024-07-20',
-    status: 'In Progress',
-    description: 'API integration is failing with a 401 error.',
+    id: 'KURA-RD-056',
+    title: 'Construction of Nairobi Western Bypass',
+    entity: 'Kenya Urban Roads Authority',
+    category: 'Works',
+    status: 'Awarded',
+    deadline: '2024-06-15',
   },
   {
-    id: 'TKT-003',
-    category: 'Feature Request',
-    submitted: '2024-07-22',
-    status: 'In Progress',
-    description: 'Request to add CSV export to the dashboard.',
+    id: 'GOK-CS-2024',
+    title: 'Consultancy for National Cybersecurity Strategy',
+    entity: 'Office of the President',
+    category: 'Services',
+    status: 'Open',
+    deadline: '2024-09-15',
   },
   {
-    id: 'TKT-004',
-    category: 'Account Management',
-    submitted: '2024-07-25',
-    status: 'New',
-    description: 'Needs to add 5 new user seats to their plan.',
+    id: 'MOH-MED-102',
+    title: 'Supply of Antiretroviral Drugs',
+    entity: 'Ministry of Health',
+    category: 'Goods',
+    status: 'Closed',
+    deadline: '2024-07-20',
   },
   {
-    id: 'TKT-005',
-    category: 'General Inquiry',
-    submitted: '2024-07-28',
-    status: 'New',
-    description: 'Wants to schedule a training session for their team.',
+    id: 'KPLC-TR-009',
+    title: 'Installation of Urban Street Lighting',
+    entity: 'Kenya Power & Lighting Company',
+    category: 'Works',
+    status: 'Open',
+    deadline: '2024-09-05',
+  },
+]
+
+export const tenderAwards = [
+  {
+    tenderId: 'KURA-RD-056',
+    awardedTo: 'China Road and Bridge Corporation',
+    awardDate: '2024-07-01',
+    value: 'KES 17.3B',
   },
   {
-    id: 'TKT-006',
-    category: 'Billing Inquiry',
-    submitted: '2024-07-18',
-    status: 'Resolved',
-    description: 'Discrepancy found in usage report vs. invoice.',
+    tenderId: 'MOH-MED-101',
+    awardedTo: 'Kenya Medical Supplies Authority (KEMSA)',
+    awardDate: '2024-07-25',
+    value: 'KES 1.2B',
   },
   {
-    id: 'TKT-007',
-    category: 'Technical Support',
-    submitted: '2024-07-10',
-    status: 'On Hold',
-    description: 'Waiting for client to provide error logs.',
+    tenderId: 'ICTA-SFW-003',
+    awardedTo: 'Safaricom PLC',
+    awardDate: '2024-07-18',
+    value: 'KES 450M',
   },
 ]
 

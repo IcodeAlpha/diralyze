@@ -5,9 +5,8 @@ import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
   FileText,
-  MessageSquare,
-  PieChart,
-  Bot,
+  Gavel,
+  Search,
 } from 'lucide-react'
 
 import {
@@ -23,24 +22,14 @@ const navItems = [
     label: 'Dashboard',
   },
   {
-    href: '/spending',
-    icon: PieChart,
-    label: 'Market Analysis',
+    href: '/tenders',
+    icon: Search,
+    label: 'Tender Search',
   },
   {
-    href: '/feedback',
-    icon: MessageSquare,
-    label: 'Client Communication',
-  },
-  {
-    href: '/policy-summarizer',
-    icon: FileText,
-    label: 'Document Analyzer',
-  },
-  {
-    href: '/response-suggestions',
-    icon: Bot,
-    label: 'Email Assistant',
+    href: '/policy-analyzer',
+    icon: Gavel,
+    label: 'Policy Analyzer',
   },
 ]
 
@@ -53,7 +42,7 @@ export function SidebarNav() {
         <SidebarMenuItem key={item.href}>
           <SidebarMenuButton
             asChild
-            isActive={pathname === item.href}
+            isActive={pathname.startsWith(item.href)}
             tooltip={item.label}
           >
             <Link href={item.href}>

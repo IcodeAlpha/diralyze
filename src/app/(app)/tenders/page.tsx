@@ -6,24 +6,24 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { PageHeader } from '@/components/page-header'
-import { SuggestionForm } from './suggestion-form'
+import { TenderList } from './tender-list'
 
-export default function ResponseSuggestionPage() {
+export default function TenderSearchPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="AI Email Assistant"
-        description="Generate professional and effective emails for client communication."
+        title="Tender Search & Discovery"
+        description="Find relevant government and public sector tenders."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Draft an Email</CardTitle>
+          <CardTitle>Live Tenders</CardTitle>
           <CardDescription>
-            Enter a client's inquiry to get an AI-powered draft email response.
+            Use the filters below to find opportunities in your sector.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <SuggestionForm />
+          <TenderList />
         </CardContent>
       </Card>
     </div>

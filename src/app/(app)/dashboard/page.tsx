@@ -15,66 +15,84 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { PageHeader } from '@/components/page-header'
-import { serviceRequests } from '@/lib/mock-data'
+import { tenders, tenderAwards } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 export default function DashboardPage() {
+  const openTenders = tenders.filter((t) => t.status === 'Open').slice(0, 5)
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Client Insights Dashboard"
-        description="Monitor and manage client interactions and support tickets."
+        title="Intelligence Dashboard"
+        description="Your overview of relevant tenders and policy shifts in Kenya."
       />
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Support Tickets</CardTitle>
-          <CardDescription>
-            An overview of the most recent client support tickets.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Ticket ID</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Submitted</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Description</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {serviceRequests.map((request) => (
-                <TableRow key={request.id}>
-                  <TableCell className="font-medium">{request.id}</TableCell>
-                  <TableCell>{request.category}</TableCell>
-                  <TableCell>{request.submitted}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant="outline"
-                      className={cn({
-                        'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/40 dark:text-green-300 dark:border-green-800':
-                          request.status === 'Resolved',
-                        'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800':
-                          request.status === 'In Progress',
-                        'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-300 dark:border-yellow-800':
-                          request.status === 'New',
-                        'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/40 dark:text-red-300 dark:border-red-800':
-                          request.status === 'On Hold',
-                      })}
-                    >
-                      {request.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="max-w-xs truncate">
-                    {request.description}
-                  </TableCell>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle>New Tender Opportunities</CardTitle>
+            <Button asChild size="sm" variant="outline">
+              <Link href="/tenders">View All</Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Title</TableHead>
+                  <TableHead>Entity</TableHead>
+                  <TableHead>Deadline</TableHead>
                 </TableRow>
+              </TableHeader>
+              <TableBody>
+                {openTenders.map((tender) => (
+                  <TableRow key={tender.id}>
+                    <TableCell className="font-medium max-w-xs truncate">
+                      {tender.title}
+                    </TableCell>
+                    <TableCell>{tender.entity}</TableCell>
+                    <TableCell>{tender.deadline}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Tender Awards</CardTitle>
+            <CardDescription>
+              Analysis of recently awarded government contracts.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {tenderAwards.map((award) => (
+                <div
+                  key={award.tenderId}
+                  className="flex items-center justify-between"
+                >
+                  <div>
+                    <p className="font-medium">{award.awardedTo}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Tender: {award.tenderId}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-semibold">{award.value}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {award.awardDate}
+                    </p>
+                  </div>
+                </div>
               ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }
