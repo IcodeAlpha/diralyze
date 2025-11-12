@@ -21,7 +21,7 @@ export default function TenderSearchPage() {
         <Info className="h-4 w-4" />
         <AlertTitle>Intelligence Platform Disclaimer</AlertTitle>
         <AlertDescription>
-          Sema Sasa is an intelligence platform to help you discover and analyze
+          CivisAI is an intelligence platform to help you discover and analyze
           opportunities. The official application process is conducted through
           the portals of the tendering entity.
         </AlertDescription>

@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
-  title: 'Sema Sasa',
+  title: 'CivisAI',
   description:
     'An AI-powered intelligence platform for navigating Kenyan public tenders and policy.',
 }
