@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
-import { type Tender } from '@/lib/mock-data'
+import { tenders } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'
 import {
   BellRing,
@@ -40,12 +40,6 @@ import {
 } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import {
-  useCollection,
-  useFirestore,
-  useMemoFirebase,
-} from '@/firebase'
-import { collection, query, where, CollectionReference } from 'firebase/firestore'
 
 const paymentSpeedIcons = {
   Fast: <CheckCircle className="text-green-500" />,
@@ -68,18 +62,8 @@ export function TenderList() {
   const [businessDescription, setBusinessDescription] = useState('')
   const [isMatching, setIsMatching] = useState(false)
   const [matchedTenderIds, setMatchedTenderIds] = useState<string[]>([])
-  
-  const firestore = useFirestore()
-
-  const tendersQuery = useMemoFirebase(() => {
-    if (!firestore) return null
-    return collection(firestore, 'tenders') as CollectionReference<Tender>
-  }, [firestore])
-
-  const { data: tenders, loading: tendersLoading } = useCollection<Tender>(tendersQuery)
 
   const filteredTenders = useMemo(() => {
-    if (!tenders) return []
     let tendersToFilter = tenders
     if (matchedTenderIds.length > 0) {
       tendersToFilter = tenders.filter((t) => matchedTenderIds.includes(t.id))
@@ -97,7 +81,7 @@ export function TenderList() {
 
       return matchesCategory && matchesStatus && matchesSource && matchesSearch
     })
-  }, [tenders, searchTerm, category, status, source, matchedTenderIds])
+  }, [searchTerm, category, status, source, matchedTenderIds])
 
   const handleCreateAlert = () => {
     toast({
@@ -108,7 +92,7 @@ export function TenderList() {
   }
 
   const handleMatchTenders = () => {
-    if (!businessDescription || !tenders) {
+    if (!businessDescription) {
       setMatchedTenderIds([])
       return
     }
@@ -230,86 +214,80 @@ export function TenderList() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {tendersLoading && (
-                  <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center">
-                      <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-                    </TableCell>
-                  </TableRow>
-                )}
-                {!tendersLoading && filteredTenders.map((tender) => (
-                  <TableRow key={tender.id}>
-                    <TableCell className="font-medium max-w-xs truncate">
-                      <Link
-                        href={`/tenders/${tender.id}`}
-                        className="hover:underline"
-                      >
-                        {tender.title}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Link
-                        href={`/entities/${encodeURIComponent(tender.entity)}`}
-                        className="hover:underline"
-                      >
-                        {tender.entity}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          tender.source === 'Public'
-                            ? 'secondary'
-                            : tender.source === 'Private'
-                            ? 'outline'
-                            : 'default'
-                        }
-                        className="border-primary/30"
-                      >
-                        {tender.source}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant="outline"
-                        className={cn({
-                          'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/40 dark:text-green-300 dark:border-green-800':
-                            tender.status === 'Open',
-                          'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800':
-                            tender.status === 'Awarded',
-                          'bg-gray-100 text-gray-800 border-gray-300 dark:bg-gray-900/40 dark:text-gray-300 dark:border-gray-800':
-                            tender.status === 'Closed',
-                        })}
-                      >
-                        {tender.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>{tender.deadline}</TableCell>
-                    <TableCell className="text-center">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <span className="flex justify-center">
-                            {
-                              paymentSpeedIcons[
-                                tender.paymentSpeed as keyof typeof paymentSpeedIcons
-                              ]
-                            }
-                          </span>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>
-                            {
-                              paymentSpeedTooltip[
-                                tender.paymentSpeed as keyof typeof paymentSpeedTooltip
-                              ]
-                            }
-                          </p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TableCell>
-                  </TableRow>
-                ))}
-                {!tendersLoading && filteredTenders.length === 0 && (
+                {filteredTenders.length > 0 ? (
+                  filteredTenders.map((tender) => (
+                    <TableRow key={tender.id}>
+                      <TableCell className="font-medium max-w-xs truncate">
+                        <Link
+                          href={`/tenders/${tender.id}`}
+                          className="hover:underline"
+                        >
+                          {tender.title}
+                        </Link>
+                      </TableCell>
+                      <TableCell>
+                        <Link
+                          href={`/entities/${encodeURIComponent(tender.entity)}`}
+                          className="hover:underline"
+                        >
+                          {tender.entity}
+                        </Link>
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            tender.source === 'Public'
+                              ? 'secondary'
+                              : tender.source === 'Private'
+                              ? 'outline'
+                              : 'default'
+                          }
+                          className="border-primary/30"
+                        >
+                          {tender.source}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className={cn({
+                            'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/40 dark:text-green-300 dark:border-green-800':
+                              tender.status === 'Open',
+                            'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800':
+                              tender.status === 'Awarded',
+                            'bg-gray-100 text-gray-800 border-gray-300 dark:bg-gray-900/40 dark:text-gray-300 dark:border-gray-800':
+                              tender.status === 'Closed',
+                          })}
+                        >
+                          {tender.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{tender.deadline}</TableCell>
+                      <TableCell className="text-center">
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span className="flex justify-center">
+                              {
+                                paymentSpeedIcons[
+                                  tender.paymentSpeed as keyof typeof paymentSpeedIcons
+                                ]
+                              }
+                            </span>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>
+                              {
+                                paymentSpeedTooltip[
+                                  tender.paymentSpeed as keyof typeof paymentSpeedTooltip
+                                ]
+                              }
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
                   <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
                       No tenders found matching your criteria.
