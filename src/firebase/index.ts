@@ -12,12 +12,12 @@ import {
 
 import { useCollection, useMemoFirebase } from './firestore/use-collection';
 import { useDoc } from './firestore/use-doc';
-
-import { useUser } from './auth/use-user';
 import { FirebaseProvider } from './provider';
-import { FirebaseClientProvider } from './client-provider';
 
 function initializeFirebase() {
+  if (typeof window === 'undefined') {
+    return { app: null, auth: null, firestore: null };
+  }
   const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
   const auth = getAuth(app);
   const firestore = getFirestore(app);
@@ -31,10 +31,8 @@ function initializeFirebase() {
 export {
   initializeFirebase,
   FirebaseProvider,
-  FirebaseClientProvider,
   useCollection,
   useDoc,
-  useUser,
   useFirebase,
   useFirebaseApp,
   useFirestore,

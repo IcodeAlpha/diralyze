@@ -35,36 +35,6 @@
         "avgPaymentDays": { "type": "number", "description": "Average number of days to settle payments." }
       },
       "required": ["id", "name", "type", "sector"]
-    },
-    "userProfile": {
-      "title": "User Profile",
-      "description": "Represents a user's profile information.",
-      "type": "object",
-      "properties": {
-        "uid": { "type": "string", "description": "The user's unique ID from Firebase Auth." },
-        "email": { "type": "string", "description": "The user's email address." },
-        "displayName": { "type": "string", "description": "The user's display name." },
-        "photoURL": { "type": "string", "description": "URL of the user's profile picture." },
-        "businessDescription": { "type": "string", "description": "A description of the user's business for AI matching." }
-      },
-      "required": ["uid", "email"]
-    }
-  },
-  "auth": {
-    "providers": ["google.com"]
-  },
-  "firestore": {
-    "/tenders": {
-      "schema": { "$ref": "#/entities/tender" },
-      "description": "Stores all tender documents."
-    },
-    "/entities": {
-      "schema": { "$ref": "#/entities/entity" },
-      "description": "Stores all entity documents."
-    },
-    "/users/{userId}": {
-      "schema": { "$ref": "#/entities/userProfile" },
-      "description": "Stores user profile information, keyed by user ID."
     }
   }
 }

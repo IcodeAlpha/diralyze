@@ -38,11 +38,6 @@ const navItems = [
     icon: Gavel,
     label: 'Document Analyzer',
   },
-  {
-    href: '/profile',
-    icon: User,
-    label: 'My Business Profile',
-  },
 ]
 
 export function SidebarNav() {
