@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import {
   Table,
@@ -30,6 +30,7 @@ import {
   CircleHelp,
   Sparkles,
   Loader2,
+  Save,
 } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import {
@@ -40,6 +41,8 @@ import {
 } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useUser, useFirestore, useDoc } from '@/firebase'
+import { doc, setDoc } from 'firebase/firestore'
 
 const paymentSpeedIcons = {
   Fast: <CheckCircle className="text-green-500" />,
@@ -55,6 +58,12 @@ const paymentSpeedTooltip = {
 
 export function TenderList() {
   const { toast } = useToast()
+  const { user } = useUser()
+  const firestore = useFirestore()
+  
+  const userProfileRef = user ? doc(firestore, 'users', user.uid) : null
+  const { data: userProfile } = useDoc(userProfileRef)
+
   const [searchTerm, setSearchTerm] = useState('')
   const [category, setCategory] = useState('all')
   const [status, setStatus] = useState('all')
@@ -62,6 +71,13 @@ export function TenderList() {
   const [businessDescription, setBusinessDescription] = useState('')
   const [isMatching, setIsMatching] = useState(false)
   const [matchedTenderIds, setMatchedTenderIds] = useState<string[]>([])
+  const [isSaving, setIsSaving] = useState(false)
+
+  useEffect(() => {
+    if (userProfile?.businessDescription) {
+      setBusinessDescription(userProfile.businessDescription)
+    }
+  }, [userProfile])
 
   const filteredTenders = useMemo(() => {
     let tendersToFilter = tenders
@@ -90,6 +106,28 @@ export function TenderList() {
         'We will notify you when new tenders match your current search criteria.',
     })
   }
+  
+  const handleSaveProfile = async () => {
+    if (!user || !userProfileRef) return;
+    setIsSaving(true);
+    try {
+      await setDoc(userProfileRef, { businessDescription }, { merge: true });
+      toast({
+        title: 'Profile Saved',
+        description: 'Your business description has been updated.',
+      });
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      toast({
+        title: 'Error',
+        description: 'Could not save your profile.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
 
   const handleMatchTenders = () => {
     if (!businessDescription) {
@@ -135,14 +173,24 @@ export function TenderList() {
               value={businessDescription}
               onChange={(e) => setBusinessDescription(e.target.value)}
             />
-            <Button onClick={handleMatchTenders} disabled={isMatching}>
-              {isMatching ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Sparkles className="mr-2 h-4 w-4" />
-              )}
-              {isMatching ? 'Analyzing...' : 'Find Matched Tenders'}
-            </Button>
+             <div className="flex flex-wrap gap-2">
+              <Button onClick={handleMatchTenders} disabled={isMatching || !businessDescription}>
+                {isMatching ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="mr-2 h-4 w-4" />
+                )}
+                {isMatching ? 'Analyzing...' : 'Find Matched Tenders'}
+              </Button>
+               <Button variant="secondary" onClick={handleSaveProfile} disabled={isSaving || !businessDescription}>
+                {isSaving ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Save className="mr-2 h-4 w-4" />
+                )}
+                Save to Profile
+              </Button>
+            </div>
           </CardContent>
         </Card>
 

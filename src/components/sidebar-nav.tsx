@@ -8,6 +8,7 @@ import {
   Gavel,
   Search,
   CircleDollarSign,
+  User,
 } from 'lucide-react'
 
 import {
@@ -36,6 +37,11 @@ const navItems = [
     href: '/policy-analyzer',
     icon: Gavel,
     label: 'Document Analyzer',
+  },
+  {
+    href: '/profile',
+    icon: User,
+    label: 'My Business Profile',
   },
 ]
 

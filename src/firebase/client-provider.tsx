@@ -1,19 +1,27 @@
-'use client';
-import { useMemo } from 'react';
-import { FirebaseProvider, type FirebaseProviderProps } from './provider';
-import { initializeFirebase } from '.';
+'use client'
+import { ReactNode, useMemo } from 'react'
+import { initializeFirebase } from '.'
+import { useFirebaseAuthEdge } from '@/hooks/use-firebase-auth-edge'
+import { FirebaseProvider, type FirebaseContextProps } from './provider'
 
 export const FirebaseClientProvider = ({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode
 }) => {
-  const firebaseContext: FirebaseProviderProps = useMemo(() => {
-    return initializeFirebase();
-  }, []);
+  const { app, auth, firestore } = useMemo(() => initializeFirebase(), [])
+
+  useFirebaseAuthEdge({ app, auth })
+
+  const contextValue: FirebaseContextProps = {
+    app,
+    auth,
+    firestore,
+  }
+
   return (
-    <FirebaseProvider {...firebaseContext}>
+    <FirebaseProvider {...contextValue}>
       <>{children}</>
     </FirebaseProvider>
-  );
-};
+  )
+}
