@@ -1,3 +1,6 @@
+
+'use client'
+
 import {
   Card,
   CardContent,
@@ -8,9 +11,31 @@ import {
 import { PageHeader } from '@/components/page-header'
 import { TenderList } from './tender-list'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Info } from 'lucide-react'
+import { Info, Database } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { seedDatabase } from '@/lib/seed-db'
+import { useToast } from '@/hooks/use-toast'
 
 export default function TenderSearchPage() {
+  const { toast } = useToast()
+
+  const handleSeed = async () => {
+    try {
+      await seedDatabase()
+      toast({
+        title: 'Database Seeded',
+        description: 'Your Firestore database has been populated with mock data.',
+      })
+    } catch (error) {
+      console.error(error)
+      toast({
+        title: 'Error',
+        description: 'Failed to seed database. Check the console for details.',
+        variant: 'destructive',
+      })
+    }
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -26,6 +51,20 @@ export default function TenderSearchPage() {
           the portals of the tendering entity.
         </AlertDescription>
       </Alert>
+       <Card className="bg-secondary/30 border-dashed border-primary/30">
+        <CardHeader className="flex-row items-center justify-between">
+          <div>
+            <CardTitle>First-time Setup</CardTitle>
+            <CardDescription>
+              Click the button to populate your live database with sample tender data.
+            </CardDescription>
+          </div>
+          <Button onClick={handleSeed}>
+            <Database className="mr-2" />
+            Seed Database
+          </Button>
+        </CardHeader>
+      </Card>
       <Card>
         <CardHeader>
           <CardTitle>Live Tender Opportunities</CardTitle>
