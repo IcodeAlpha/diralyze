@@ -1,44 +1,45 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { getFirebaseAuth } from 'next-firebase-auth-edge/lib/next/middleware'
+import authentication from 'next-firebase-auth-edge/lib/next/middleware'
 import { authConfig } from '@/config/auth-config'
 
 const PUBLIC_PATHS = ['/login', '/signup']
 
+function redirectToLogin(request: NextRequest) {
+  if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
+    return NextResponse.next()
+  }
+
+  const url = request.nextUrl.clone()
+  url.pathname = '/login'
+  url.search = `redirect=${request.nextUrl.pathname}`
+  return NextResponse.redirect(url)
+}
+
 export async function middleware(request: NextRequest) {
-  const { user, handleInvalidToken, handleValidToken } = await getFirebaseAuth(
-    request,
-    {
-      ...authConfig,
-      checkRevoked: true,
-    }
-  )
+  return authentication(request, {
+    loginPath: '/api/auth/login',
+    logoutPath: '/api/auth/logout',
+    ...authConfig,
+    handleValidToken: async ({ token, decodedToken }) => {
+      if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
+        return NextResponse.redirect(new URL('/dashboard', request.url))
+      }
 
-  const { pathname } = request.nextUrl
+      const response = NextResponse.next()
 
-  if (PUBLIC_PATHS.includes(pathname)) {
-    if (user) {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
-    }
-    return handleInvalidToken(new NextResponse())
-  }
+      response.headers.set('x-user-id', decodedToken.uid)
+      response.headers.set('x-user-email', decodedToken.email ?? '')
 
-  if (!user) {
-    if (request.headers.get('accept')?.includes('text/html')) {
-      const url = new URL('/login', request.url)
-      url.searchParams.set('redirect', pathname)
-      return NextResponse.redirect(url)
-    }
-    return new Response('Unauthorized', { status: 401 })
-  }
-
-  const response = handleValidToken(new NextResponse(), {
-    headers: {
-      'x-user-id': user.uid,
-      'x-user-email': user.email ?? '',
+      return response
+    },
+    handleInvalidToken: async () => {
+      return redirectToLogin(request)
+    },
+    handleError: async (error) => {
+      console.error('Middleware auth error:', error)
+      return redirectToLogin(request)
     },
   })
-
-  return response
 }
 
 export const config = {
