@@ -9,6 +9,7 @@ import {
   Search,
   CircleDollarSign,
   User,
+  TrendingUp,
 } from 'lucide-react'
 
 import {
@@ -32,6 +33,11 @@ const navItems = [
     href: '/financials',
     icon: CircleDollarSign,
     label: 'Financial Analysis',
+  },
+  {
+    href: '/market-analysis',
+    icon: TrendingUp,
+    label: 'Market Analysis',
   },
   {
     href: '/policy-analyzer',

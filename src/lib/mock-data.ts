@@ -24,6 +24,16 @@ export type Entity = {
   avgPaymentDays: number
 }
 
+export type NseStock = {
+  ticker: string
+  name: string
+  sector: string
+  price: number
+  change: number
+  changePercent: number
+  volume: number
+}
+
 export const entities: Entity[] = [
   {
     id: 'min-ict',
@@ -292,3 +302,51 @@ export const chartConfig = {
     label: 'Consulting',
   },
 }
+
+export const nseStocks: NseStock[] = [
+  {
+    ticker: 'SCOM',
+    name: 'Safaricom PLC',
+    sector: 'Telecommunications',
+    price: 17.5,
+    change: 0.25,
+    changePercent: 1.45,
+    volume: 12500000,
+  },
+  {
+    ticker: 'KCB',
+    name: 'KCB Group',
+    sector: 'Banking',
+    price: 25.0,
+    change: -0.5,
+    changePercent: -1.96,
+    volume: 8200000,
+  },
+  {
+    ticker: 'EABL',
+    name: 'East African Breweries Ltd.',
+    sector: 'Manufacturing',
+    price: 130.75,
+    change: 1.25,
+    changePercent: 0.96,
+    volume: 550000,
+  },
+  {
+    ticker: 'EQTY',
+    name: 'Equity Group Holdings',
+    sector: 'Banking',
+    price: 42.1,
+    change: -0.15,
+    changePercent: -0.36,
+    volume: 11000000,
+  },
+  {
+    ticker: 'BAMB',
+    name: 'Bamburi Cement',
+    sector: 'Construction',
+    price: 38.0,
+    change: 0.0,
+    changePercent: 0.0,
+    volume: 300000,
+  },
+]
