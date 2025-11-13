@@ -5,11 +5,13 @@ import { authConfig } from '@/config/auth-config'
 const PUBLIC_PATHS = ['/login', '/signup']
 
 export async function middleware(request: NextRequest) {
-  const { user, handleInvalidToken, handleValidToken } = await getFirebaseAuth({
-    ...authConfig,
+  const { user, handleInvalidToken, handleValidToken } = await getFirebaseAuth(
     request,
-    checkRevoked: true,
-  })
+    {
+      ...authConfig,
+      checkRevoked: true,
+    }
+  )
 
   const { pathname } = request.nextUrl
 
@@ -29,12 +31,14 @@ export async function middleware(request: NextRequest) {
     return new Response('Unauthorized', { status: 401 })
   }
 
-  return handleValidToken(new NextResponse(), {
+  const response = handleValidToken(new NextResponse(), {
     headers: {
       'x-user-id': user.uid,
       'x-user-email': user.email ?? '',
     },
   })
+
+  return response
 }
 
 export const config = {
